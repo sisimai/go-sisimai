@@ -51,6 +51,7 @@ func ToPlain(htmle *string) *string {
 		body0 += len("<body>") + 1
 
 		if e != ">" { body0 = IndexOnTheWay(lower, ">", body0) + 1 }
+		if body0 >= len(xhtml) { break }
 		xhtml = xhtml[body0:]
 		lower = strings.ToLower(xhtml)
 
