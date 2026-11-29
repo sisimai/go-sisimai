@@ -5,9 +5,10 @@ usage-of-*
 *sisid*
 *.txt
 *.eml
+*/testdata/*
 sbin/
 stash/
 set-of-emails/private
+testdata/
 tmp/
 var/
-*/testdata/*
