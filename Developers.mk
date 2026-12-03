@@ -40,11 +40,11 @@ GO_SYSNAME := $(shell echo $$GOOS   || $(GO) env GOOS  )
 GO_CPUARCH := $(shell echo $$GOARCH || $(GO) env GOARCH)
 LISTENADDR := 127.0.0.1:5321
 HOWMANYRUN := 10
+HOWLONGRUN := 2m
 GOBENCHDIR := benchmarks/$(shell $(GO) env GOOS GOARCH | tr '\n' '-' | sed 's/-$$//')
 GOBENCHLOG := _benchmark.log
 INVISIBLES := '[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]|\xEF\xBB\xBF|\xE2\x80[\xAA-\xAE]|\xE2\x81[\xA6-\xA9]|\xE2\x80[\x8B-\x8F]'
 K          := neko
-T          := 2m
 
 # -------------------------------------------------------------------------------------------------
 .PHONY: clean
@@ -81,7 +81,7 @@ list-fuzz-tests:
 	@ find . -type f -name '9*-fuzz-*_test.go' -exec grep '% go test ' {} + | sed -e 's|// % ||g'
 
 fuzz-test:
-	@ $(MAKE) -f ./Developers.mk list-fuzz-tests | cut -d: -f2 | sed -e 's|1m|$(T)|g' | while IFS= read -r v; do \
+	@ $(MAKE) -f ./Developers.mk list-fuzz-tests | cut -d: -f2 | sed -e 's|1m|$(HOWLONGRUN)|g' | while IFS= read -r v; do \
 		echo "> $$v"; \
 		eval "$$v" || exit 1; \
 	done
