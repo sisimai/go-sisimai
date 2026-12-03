@@ -44,6 +44,7 @@ GOBENCHDIR := benchmarks/$(shell $(GO) env GOOS GOARCH | tr '\n' '-' | sed 's/-$
 GOBENCHLOG := _benchmark.log
 INVISIBLES := '[\x00-\x08\x0B-\x0C\x0E-\x1F\x7F]|\xEF\xBB\xBF|\xE2\x80[\xAA-\xAE]|\xE2\x81[\xA6-\xA9]|\xE2\x80[\x8B-\x8F]'
 K          := neko
+T          := 2m
 
 # -------------------------------------------------------------------------------------------------
 .PHONY: clean
@@ -76,11 +77,14 @@ test:
 	@ $(foreach v, $(shell make -f ./Developers.mk other-files), grep -Fq "$(v)" ./rfc3*/*_test.go || echo '❌ **** $(v) not registered' 1>&2;)
 	@ $(MAKE) -f ./Developers.mk check-invisibles
 
-fuzz-test-list:
-	@ find . -type f -name '*-fuzz-*_test.go' -exec grep 'func Fuzz' {} + | sort
+list-fuzz-tests:
+	@ find . -type f -name '9*-fuzz-*_test.go' -exec grep '% go test ' {} + | sed -e 's|// % ||g'
 
 fuzz-test:
-	@ $(GO) test -tags=fuzz -fuzz=FuzzRise -fuzztime=1m .
+	@ $(MAKE) -f ./Developers.mk list-fuzz-tests | cut -d: -f2 | sed -e 's|1m|$(T)|g' | while IFS= read -r v; do \
+		echo "> $$v"; \
+		eval "$$v" || exit 1; \
+	done
 
 check-invisibles:
 	@git --no-pager grep -P -I $(INVISIBLES) -- '*.go' ':!*_test.go' && exit 1 || true
