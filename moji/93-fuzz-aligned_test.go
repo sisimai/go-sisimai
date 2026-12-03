@@ -12,8 +12,8 @@ package moji
 //                                     |__/   
 import "testing"
 
-// % go test -tags=fuzz -fuzz=FuzzAligned -fuzztime=1m ./moji
-func FuzzAligned(f *testing.F) {
+// % go test -tags=fuzz -fuzz=FuzzAlignedSingle -fuzztime=1m ./moji
+func FuzzAlignedSingle(f *testing.F) {
 	stringlist := []string{
 		"[host smtp.example.jp 127.0.0.4 SMTP error from remote mail server]",
 		"<mx.example.jp (192.0.2.2) reason: 550 5.2.0 Mail rejete.>",
