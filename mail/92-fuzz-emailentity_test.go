@@ -36,3 +36,30 @@ func FuzzReadMailbox(f *testing.F) {
 	})
 }
 
+// % go test -tags=fuzz -fuzz=FuzzReadMaildir -fuzztime=1m ./mail
+func FuzzReadMaildir(f *testing.F) {
+	emailfiles := []string{
+		filepath.Join("..", "set-of-emails", "maildir", "bsd", "lhost-opensmtpd-17.eml"),
+		filepath.Join("..", "set-of-emails", "maildir", "bsd", "lhost-sendmail-22.eml"),
+	}
+	for _, e := range emailfiles {
+		if payload, err := os.ReadFile(e); err == nil && len(payload) > 0 {
+			f.Add(string(payload))
+		}
+	}
+
+	f.Fuzz(func(t *testing.T, mesg string) {
+		if mesg == "" { return }
+
+		tempDir := t.TempDir()
+		tempCur := filepath.Join(tempDir, "cur")
+		if meow := os.MkdirAll(tempCur, 0755); meow != nil { return }
+		tempEml := filepath.Join(tempCur, "0123456789.NEKO-NYAAN-CAT.localhost:2,S")
+		if meow := os.WriteFile(tempEml, []byte(mesg), 0600); meow != nil { return }
+		emlf, _ := Rise(tempCur); if emlf == nil { return }
+		for {
+			v, e := emlf.Read(); if e != nil || v == nil { break }
+		}
+	})
+}
+
