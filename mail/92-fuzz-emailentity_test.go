@@ -63,3 +63,17 @@ func FuzzReadMaildir(f *testing.F) {
 	})
 }
 
+// % go test -tags=fuzz -fuzz=FuzzReadMemory -fuzztime=1m ./mail
+func FuzzReadMemory(f *testing.F) {
+	emailfiles := []string{
+		filepath.Join("..", "set-of-emails", "mailbox", "mbox-1"),
+	}
+	payload, _ := os.ReadFile(emailfiles[0]); if len(payload) > 0 { f.Add(string(payload)) }
+
+	f.Fuzz(func(t *testing.T, mesg string) {
+		if mesg == "" { return }
+		data, _ := Rise(string(payload)); if data == nil { return }
+		for { if v, e := data.Read(); v == nil || e != nil { break } }
+	})
+}
+
