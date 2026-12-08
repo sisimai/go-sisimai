@@ -17,7 +17,7 @@ import "path/filepath"
 import "libsisimai.org/sisimai/v5/arf"
 
 // % go test -tags=fuzz -fuzz=FuzzSiftARF -fuzztime=1m ./message
-func FuzzSiftRFC3834(f *testing.F) {
+func FuzzSiftARF(f *testing.F) {
 	emailfile0 := filepath.Join("..", "set-of-emails", "maildir", "bsd", "arf-0")
 	for j := 1; j < 5; j++ {
 		payload, nyaan := os.ReadFile(emailfile0 + strconv.Itoa(j) + ".eml")
