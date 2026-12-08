@@ -111,7 +111,7 @@ func Inquire(bf *siba.BeforeFact) *siba.RisingUnderway {
 		if moji.Aligned(cv, e) { v.Reason = eb.ReQUIT; break }
 	}
 
-	v.Date      = bf.Headers["date"][0]
+	if len(bf.Headers["date"]) > 0 { v.Date = bf.Headers["date"][0] }
 	rfc822part += "To: <" + dscontents[0].Recipient + ">\n"
 	return &siba.RisingUnderway{Digest: dscontents, RFC822: rfc822part}
 }
