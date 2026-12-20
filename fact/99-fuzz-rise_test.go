@@ -1,4 +1,4 @@
-/go:build fuzz
+//go:build fuzz
 
 // Copyright (C) 2026 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
