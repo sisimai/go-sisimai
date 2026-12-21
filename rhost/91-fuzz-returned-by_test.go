@@ -75,3 +75,6 @@ func FuzzReturnedByGoDaddy(f *testing.F) { callReturnedBy(f, "GoDaddy", "neko-sm
 // % go test -tags=fuzz -fuzz=FuzzReturnedByGoogle -fuzztime=1m ./rhost
 func FuzzReturnedByGoogle(f *testing.F) { callReturnedBy(f, "Google", "gmail-smtp-in.l.google.com") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByIUA -fuzztime=1m ./rhost
+func FuzzReturnedByIUA(f *testing.F) { callReturnedBy(f, "IUA", "mx3.email.ua") }
+
