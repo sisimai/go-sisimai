@@ -66,3 +66,6 @@ func FuzzReturnedByFacebook(f *testing.F) { callReturnedBy(f, "Facebook", "smtpo
 // % go test -tags=fuzz -fuzz=FuzzReturnedByFrancePTT -fuzztime=1m ./rhost
 func FuzzReturnedByFrancePTT(f *testing.F) { callReturnedBy(f, "FrancePTT", "smtp-in.orange.fr") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByGSuite -fuzztime=1m ./rhost
+func FuzzReturnedByGSuite(f *testing.F) { callReturnedBy(f, "GSuite", "googlemail.com") }
+
