@@ -87,3 +87,6 @@ func FuzzReturnedByMicrosoft(f *testing.F) { callReturnedBy(f, "Microsoft", "nek
 // % go test -tags=fuzz -fuzz=FuzzReturnedByMimecast -fuzztime=1m ./rhost
 func FuzzReturnedByMimecast(f *testing.F) { callReturnedBy(f, "Mimecast", "us-smtp-inbound-delivery-0.mimecast.com") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByNTTDOCOMO -fuzztime=1m ./rhost
+func FuzzReturnedByNTTDOCOMO(f *testing.F) { callReturnedBy(f, "NTTDOCOMO", "mfsmax.docomo.ne.jp") }
+
