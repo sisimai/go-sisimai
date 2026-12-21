@@ -99,3 +99,6 @@ func FuzzReturnedBySpectrum(f *testing.F) { callReturnedBy(f, "Spectrum", "chart
 // % go test -tags=fuzz -fuzz=FuzzReturnedByTencent -fuzztime=1m ./rhost
 func FuzzReturnedByTencent(f *testing.F) { callReturnedBy(f, "Tencent", "mx3.qq.com") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByYahooInc -fuzztime=1m ./rhost
+func FuzzReturnedByYahooInc(f *testing.F) { callReturnedBy(f, "YahooInc", "mta6.am0.yahoodns.net") }
+
