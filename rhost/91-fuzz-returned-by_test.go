@@ -96,3 +96,6 @@ func FuzzReturnedByOutlook(f *testing.F) { callReturnedBy(f, "Outlook", "BLU004-
 // % go test -tags=fuzz -fuzz=FuzzReturnedBySpectrum -fuzztime=1m ./rhost
 func FuzzReturnedBySpectrum(f *testing.F) { callReturnedBy(f, "Spectrum", "charter.net") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByTencent -fuzztime=1m ./rhost
+func FuzzReturnedByTencent(f *testing.F) { callReturnedBy(f, "Tencent", "mx3.qq.com") }
+
