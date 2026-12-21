@@ -57,3 +57,6 @@ func FuzzReturnedByAol(f *testing.F) { callReturnedBy(f, "Aol", "omr-a015e.mx.ao
 // % go test -tags=fuzz -fuzz=FuzzReturnedByApple -fuzztime=1m ./rhost
 func FuzzReturnedByApple(f *testing.F) { callReturnedBy(f, "Apple", "mx1.mail.icloud.com") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByCloudflare -fuzztime=1m ./rhost
+func FuzzReturnedByCloudflare(f *testing.F) { callReturnedBy(f, "Cloudflare", "route3.mx.cloudflare.net") }
+
