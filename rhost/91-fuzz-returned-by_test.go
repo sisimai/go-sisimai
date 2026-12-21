@@ -90,3 +90,6 @@ func FuzzReturnedByMimecast(f *testing.F) { callReturnedBy(f, "Mimecast", "us-sm
 // % go test -tags=fuzz -fuzz=FuzzReturnedByNTTDOCOMO -fuzztime=1m ./rhost
 func FuzzReturnedByNTTDOCOMO(f *testing.F) { callReturnedBy(f, "NTTDOCOMO", "mfsmax.docomo.ne.jp") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByOutlook -fuzztime=1m ./rhost
+func FuzzReturnedByOutlook(f *testing.F) { callReturnedBy(f, "Outlook", "BLU004-OMC3S20.o.hotmail.com") }
+
