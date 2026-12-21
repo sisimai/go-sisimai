@@ -54,3 +54,6 @@ func callReturnedBy(f *testing.F, v, x string) {
 // % go test -tags=fuzz -fuzz=FuzzReturnedByAol -fuzztime=1m ./rhost
 func FuzzReturnedByAol(f *testing.F) { callReturnedBy(f, "Aol", "omr-a015e.mx.aol.com") }
 
+// % go test -tags=fuzz -fuzz=FuzzReturnedByApple -fuzztime=1m ./rhost
+func FuzzReturnedByApple(f *testing.F) { callReturnedBy(f, "Apple", "mx1.mail.icloud.com") }
+
