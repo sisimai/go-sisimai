@@ -156,7 +156,7 @@ func init() {
 				// Find an error message and an error code 
 				p0 = strings.Index(e.Diagnosis, r); if p0 > -1 { break }
 			}
-			if p0 < 0 || p1 < 0 { continue }
+			if p0 < 0 || p1 < 0 || p0 + 1 > p1 { continue }
 
 			// #550 5.1.1 RESOLVER.ADR.RecipNotFound; not found ##
 			if cv := e.Diagnosis[p0 + 1:p1]; len(ndrsubject[cv]) > 0 { e.Reason = ndrsubject[cv] }
