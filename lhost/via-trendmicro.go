@@ -51,7 +51,7 @@ func init() {
 				// Received >>> 550 5.1.1 unknown user.
 				// Unable to deliver message to <kijitora@neko.example.jp>
 				// Unable to deliver message to <neko@example.jp> (and other recipients in the same domain).
-				p3, p4 := strings.LastIndexByte(e, '<'), strings.LastIndexByte(e, '>')
+				p3, p4 := strings.LastIndexByte(e, '<'), strings.LastIndexByte(e, '>'); if p3 > p4 { continue }
 				cr := address.Find(e[p3:p4 + 1])
 				if len(cr) == 0 || rfc5322.IsEmailAddress(cr[0]) == false { continue }
 
