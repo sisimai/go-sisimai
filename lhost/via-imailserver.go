@@ -26,8 +26,9 @@ func init() {
 		// - X-Mailer: <SMTP32 v8.22>
 		if bf == nil || bf.IsEmpty() == true { return nil }
 
+		subject := ""; if len(bf.Headers["subject"]) > 0 { subject = bf.Headers["subject"][0] }
 		switch {
-			case strings.HasPrefix(bf.Headers["subject"][0], "Undeliverable Mail "):
+			case strings.HasPrefix(subject, "Undeliverable Mail "):
 			case len(bf.Headers["x-mailer"]) > 0 && strings.HasPrefix(bf.Headers["x-mailer"][0], "<SMTP32 v"):
 			default: return nil
 		}
@@ -85,7 +86,8 @@ func init() {
 
 		if strings.Contains(emailparts[1], "\nFrom: ") == false {
 			// Set pseudo From: header into the original message
-			emailparts[1] = "From: " + bf.Headers["to"][0] + "\n" + emailparts[1] + "\n"
+			to := ""; if len(bf.Headers["to"]) > 0 { to = bf.Headers["to"][0] }
+			emailparts[1] = "From: " + to + "\n" + emailparts[1] + "\n"
 		}
 		if strings.Contains(emailparts[1], "\nTo: ") == false {
 			// Set pseudo To: header into the original message
