@@ -45,6 +45,19 @@ func TestInquire34(t *testing.T) {
 		cx++; if cv.RFC822 == ""              { t.Errorf("%s(%s).RFC822 is empty (%d)", fn, e, len(cv.RFC822)) }
 	}
 
+	// A bounce message without "Subject:" and "To:" headers, and an original
+	// message without "From:" and "To:" headers, must not panic with
+	// "slice bounds out of range [0] with length 0" (see #567).
+	bf := &siba.BeforeFact{
+		Headers: map[string][]string{"x-mailer": []string{"<SMTP32 v8.22>"}},
+		Payload: "Unknown user: kijitora@example.com\n\nOriginal message follows.\n\nSubject: Nyaaan\n\nNyaan\n",
+	}
+	cv = InquireFor[en](bf)
+	cx++; if cv == nil                    { t.Fatalf("%s(no subject/to headers) returns nil", fn) }
+	cx++; if len(cv.Digest) < 1           { t.Errorf("%s(no subject/to headers).Digest is empty", fn) }
+	cx++; if cv.Digest[0].Recipient == "" { t.Errorf("%s(no subject/to headers).Digest.Recipient is empty", fn) }
+	cx++; if cv.RFC822 == ""              { t.Errorf("%s(no subject/to headers).RFC822 is empty", fn) }
+
 	t.Logf("The number of tests = %d", cx)
 }
 
