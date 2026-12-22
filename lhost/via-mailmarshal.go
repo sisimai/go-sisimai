@@ -98,8 +98,8 @@ func init() {
 							if moji.ContainsAny(e, []string{" From:", " Subject:"}) {
 								//    From:    originalsender@example.com
 								//    Subject: ...
-								p1 := strings.Index(e, " From:"); if p1 < 0 { p1 = strings.Index(e, " Subject:") }
-								p2 := strings.IndexByte(e, ':')
+								p1 := strings.Index(e, " From:"); if p1 <  0 { p1 = strings.Index(e, " Subject:") }
+								p2 := strings.IndexByte(e, ':');  if p1 > p2 { continue }
 								emailparts[1] += e[p1 + 1:p2] + ": " + e[p2 + 1:] + "\n"
 							}
 					}
