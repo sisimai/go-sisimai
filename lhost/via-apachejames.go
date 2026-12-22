@@ -73,7 +73,7 @@ func init() {
 				//   Number of lines: 64
 				case strings.HasPrefix(e, "  RCPT TO: "):   //   RCPT TO: kijitora@example.org
 					if len(v.Recipient) > 0 { v = siba.NextDeliveryMatter(&dscontents) }
-					v.Recipient = e[12:]
+					v.Recipient = e[11:]
 					recipients += 1
 
 				case strings.HasPrefix(e, "  Sent date: "): //   Sent date: Thu Apr 29 01:20:50 JST 2015
