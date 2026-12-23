@@ -74,7 +74,7 @@ func init() {
 				// Error message lines
 				if strings.HasPrefix(e, "SMTP:") {
 					// SMTP:RCPT host 192.0.2.8: 553 5.3.0 <kijitora@example.com>... No such user here
-					v.Command    = command.Find(e[4:10])
+					v.Command    = command.Find(e[4:])
 					v.Spec       = "SMTP"
 					v.Diagnosis += " " + e
 
