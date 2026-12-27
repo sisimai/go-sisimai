@@ -1,0 +1,40 @@
+Return-Path: <>
+Delivered-To: sironeko@neko.example.com
+Received: from neko.example.com
+	by neko.example.com (Dovecot) with LMTP id TKs2nTbdtvzbHKNL
+	for <sironeko@neko.example.com>; Thu, 17 Jul 2017 23:34:45 -0500
+Return-path: <>
+Envelope-to: sironeko@neko.example.com
+Delivery-date: Thu, 17 Jul 2017 23:34:45 -0500
+Received: from smtp-2.example.jp ([192.0.2.220]:25000)
+	by neko.example.com with esmtps (TLSv1:ECDHE-RSA-AES256-SHA:256)
+	(Exim 4.87)
+	id ZrRgh0-eP8exA-bO
+	for sironeko@neko.example.com; Thu, 17 Jul 2017 23:34:45 -0500
+MIME-Version: 1.0
+From: <postmaster@example.jp>
+To: <sironeko@neko.example.com>
+Date: Thu, 17 Jul 2017 23:34:45 +0200
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="f00000ee-ace0-fba5-e109-bi0e0002ef00"
+X-MS-Exchange-Message-Is-Ndr:
+Content-Language: it-CH
+Message-ID: <2022eef0-0025-0025-0025-eeff00000025@nyaan.example.co.jp>
+In-Reply-To: <QCw92c-juIk7Y-w6@neko.example.com>
+Subject: Non recapitabile: Neko Nyaan
+Auto-Submitted: auto-replied
+
+--f00000ee-ace0-fba5-e109-bi0e0002ef00
+Content-Type: multipart/alternative; differences=Content-Type;
+	boundary="00feef00-0000-0000-0025-ffef00250025"
+
+--00feef00-0000-0000-0025-ffef00250025
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Diagnostic information for administrators:
+00@
+;2.0.0 RESOLVER.0
+
+--f00000ee-ace0-fba5-e109-bi0e0002ef00--
+
