@@ -8,8 +8,8 @@ v5.?.?
 ---------------------------------------------------------------------------------------------------
 - release: ""
 - version: ""
-  - #496 #555 Fix multiple "index out of range" panics and potential slice bounds issues discovered
-    via fuzz testing.
+  - #496 #555 Fix 13 bugs; multiple "index out of range" panics and potential slice bounds issues
+    discovered via fuzz testing.
     - #498 Check the length of the `Subject:` header.
     - #499 Reject a parameter including UTF-8 characters in `rfc2045.Parameter()`.
     - #501 Implement `moji.Is7bit()` fucntion to check all the argument is 7bit character or not.
