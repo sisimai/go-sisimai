@@ -16,6 +16,8 @@ v5.?.?
     - #507 Check the payload length in `rfc3464.Inquire()` function.
     - #554 Fix code in `rfc3834.Inquire()` function for the bounce mail without `Date:` header.
     - #560 Register some email samples in `set-of-emails/should-not-crash`.
+    - #567 #569 Avoid panic in `InquireFor["IMailServer"]() function of `lhost/via-imailserver.go`
+      when `Subject:` or `To:` headers are missing. Thanks to @kanalia7355
   - #502 Change the argument of `moji.IsText()` to a string.
 
 v5.8.0
