@@ -14,6 +14,7 @@ v5.?.?
     - #499 Reject a parameter including UTF-8 characters in `rfc2045.Parameter()`.
     - #501 Implement `moji.Is7bit()` fucntion to check all the argument is 7bit character or not.
     - #507 Check the payload length in `rfc3464.Inquire()` function.
+    - #554 Fix code for the bounce mail without `Date:` header.
     - #560 Register some email samples in `set-of-emails/should-not-crash`.
   - #502 Change the argument of `moji.IsText()` to a string.
 
