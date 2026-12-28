@@ -1,0 +1,23 @@
+Return-Path: <MAILER-DAEMON@smtp.example.jp>
+Received: from localhost (localhost)
+	by smtp.example.jp (V8/cf) id r9G5FZh9018575;
+	Wed, 16 Oct 2013 14:15:35 +0900
+Date: Wed, 16 Oct 2013 14:15:35 +0900
+From: Mail Delivery Subsystem <MAILER-DAEMON@smtp.example.jp>
+Message-Id: <201310160515.r9G5FZh9018575@smtp.example.jp>
+To: <kijitora@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/reportニャン; report-type=delivery-status;
+	boundary="r9G5FZh9018575.1381900535/smtp.example.jp"
+Subject: Returned mail: see transcript for details
+Auto-Submitted: auto-generated (failure)
+
+This is a MIME-encapsulated message
+
+--r9G5FZh9018575.1381900535/smtp.example.jp
+
+--r9G5FZh9018575.1381900535/smtp.example.jp
+Content-Type: message/delivery-status
+
+--r9G5FZh9018575.1381900535/smtp.example.jp
+Content-Type: message/rfc822
