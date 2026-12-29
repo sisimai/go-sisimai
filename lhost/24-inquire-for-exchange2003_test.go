@@ -37,8 +37,7 @@ func TestInquire24(t *testing.T) {
 			Payload: string(bo),
 		}
 
-		if e == "lhost-exchange2003-04" { continue } // TODO: lhost-exchange2003-04 returns nil
-
+	
 		cv = InquireFor[en](bf)
 		cx++; if cv == nil                    { t.Fatalf("%s(%s) returns nil", fn, e) }
 		cx++; if len(cv.Digest) < 1           { t.Errorf("%s(%s).Digest is empty", fn, e) }
