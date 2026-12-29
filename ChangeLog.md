@@ -18,6 +18,7 @@ v5.?.?
     - #531 Check the length of `xhtml` strictly in `moji.ToPlain()` function.
     - #554 Fix code in `rfc3834.Inquire()` function for the bounce mail without `Date:` header.
     - #560 Register some email samples in `set-of-emails/should-not-crash`.
+    - #564 Fix the first index number to get a recipient address in `lhost/via-apachejames.go`.
     - #567 #569 Avoid panic in `InquireFor["IMailServer"]() function of `lhost/via-imailserver.go`
       when `Subject:` or `To:` headers are missing. Thanks to @kanalia7355
   - #502 Change the argument of `moji.IsText()` to a string.
