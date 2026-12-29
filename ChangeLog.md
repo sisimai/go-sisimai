@@ -23,6 +23,7 @@ v5.?.?
     - #567 #569 Avoid panic in `InquireFor["IMailServer"]() function of `lhost/via-imailserver.go`
       when `Subject:` or `To:` headers are missing. Thanks to @kanalia7355
     - #568 Check the position of `From:` and `Subject:` lines in `lhost/via-mailmarshal.go`.
+    - #570 Check the position of angle brackets in `lhost/via-trendmicro.go`.
   - #502 Change the argument of `moji.IsText()` to a string.
 
 v5.8.0
