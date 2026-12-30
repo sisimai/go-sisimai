@@ -60,10 +60,10 @@ func Rise(mesg *string, hook siba.CfParameter0) *siba.BeforeFact {
 			// There used to be code in this block to decode MIME-encoded Subject headers, but it
 			// was completely removed in v5.2.1.
 			// See https://github.com/sisimai/go-sisimai/issues/42
-			if cv := strings.ToLower(rawsubject); moji.HasPrefixAny(cv, []string{"fwd:", "fw:"}) {
+			if prefix, _, ok := strings.Cut(rawsubject, ":"); ok && (strings.EqualFold(prefix, "fw") || strings.EqualFold(prefix, "fwd")) {
 				// - Remove "Fwd:" string from the "Subject:" header
 				// - Delete quoted strings, quote symbols(>)
-				rawsubject = strings.TrimSpace(moji.Select(cv + moji.RHS, ":", "", 0))
+				rawsubject = strings.TrimSpace(moji.Select(strings.ToLower(rawsubject) + moji.RHS, ":", "", 0))
 				beforefact.Payload = strings.ReplaceAll(beforefact.Payload, "\n> ", "\n")
 				beforefact.Payload = strings.ReplaceAll(beforefact.Payload, "\n>\n", "\n\n")
 			}

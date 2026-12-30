@@ -69,19 +69,18 @@ func OrderBySubject(title string) []string {
 	// The following order is decided by the first 2 words of Subject: header
 	for _, e := range []string{"[", "]", "_"} { title = strings.Replace(title, e, " ", -1) }
 	title  = strings.Join(strings.Fields(title), " ")
-	width := len(title); if width < 1 { return defaultorder }
-	buffr := strings.Builder{}; buffr.Grow(width)
-	words := strings.SplitN(strings.ToLower(title), " ", 3)
+	if title == "" { return defaultorder }
 
+	// Only the lookup key needs case folding, not the rest of the subject.
+	first := ""
 	if wi := strings.IndexByte(title, ':'); wi > 0 {
-		// Undeliverable: ..., notify: ...
-		buffr.WriteString(strings.ToLower(title[:wi]))
-
+		first = title[:wi]
 	} else {
-		// Postmaster notify, returned mail, ...
-		buffr.WriteString(strings.Join(words[0:2], "-"))
+		word, rest, _ := strings.Cut(title, " ")
+		next, _, _ := strings.Cut(rest, " ")
+		first = word + "-" + next
 	}
-	first := buffr.String()
+	first = strings.ToLower(first)
 	for _, e := range []string{`:`, `,`, `*`, `"`} { first = strings.ReplaceAll(first, e, "") }
 
 	if len(table[first]) == 0 /* There is no matched subject */ { return defaultorder }

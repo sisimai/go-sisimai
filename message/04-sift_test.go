@@ -59,3 +59,24 @@ func TestSift(t *testing.T) {
 	t.Logf("The number of tests = %d", cx)
 }
 
+func TestRiseSubjectCase(t *testing.T) {
+	raw, err := os.ReadFile("../set-of-emails/maildir/bsd/lhost-postfix-55.eml")
+	if err != nil { t.Fatal(err) }
+
+	const subject = "Undelivered Mail Returned to Sender"
+	for input, want := range map[string]string{
+		"Undelivered Mail: Grüße 日本語": "Undelivered Mail: Grüße 日本語",
+		"fW: Undelivered Mail ÜBER":    "undelivered mail über",
+		"FwD: Undelivered Mail ÉTÉ":    "undelivered mail été",
+	} {
+		email := strings.Replace(string(raw), "Subject: " + subject, "Subject: " + input, 1)
+		got := ""
+		Rise(&email, func(arg *siba.CallbackArg0) (map[string]interface{}, error) {
+			got = arg.Headers["subject"][0]
+			return nil, nil
+		})
+		if got != want {
+			t.Errorf("Subject %q became %q, want %q", input, got, want)
+		}
+	}
+}
