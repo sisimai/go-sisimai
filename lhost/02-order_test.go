@@ -8,6 +8,7 @@ package lhost
 //   | |  __/\__ \ |_ / / (_) | | | (_| |  __/ |   
 //   |_|\___||___/\__/_/ \___/|_|  \__,_|\___|_|   
 import "testing"
+import "slices"
 
 func TestOrderBySubject(t *testing.T) {
 	fn := "lhost.OrderBySubject"
@@ -93,3 +94,46 @@ func TestOrderBySubject(t *testing.T) {
 	t.Logf("The number of tests = %d", cx)
 }
 
+func TestOrderBySubjectPriority(t *testing.T) {
+	for _, e := range []struct {
+		subject string
+		first   []string
+	}{
+		{"[DeLiVeRy_Status] Notification (Failure)", []string{"OpenSMTPD", "GoogleWorkspace", "Gmail", "GoogleGroups", "AmazonSES", "X3"}},
+		{"UNDELIVERABLE: original subject", []string{"Exchange2007", "Exchange2003"}},
+		{"AWS Notification Message", []string{"AmazonSES"}},
+		{"unknown", nil},
+	} {
+		want := append([]string{}, e.first...)
+		for _, name := range defaultorder {
+			if !slices.Contains(e.first, name) { want = append(want, name) }
+		}
+		if got := OrderBySubject(e.subject); !slices.Equal(got, want) {
+			t.Errorf("OrderBySubject(%q) = %v, want %v", e.subject, got, want)
+		}
+	}
+
+	for subject, name := range map[string]string{"Abuse Report": "ARF", "Auto-Reply: Away": "RFC3834"} {
+		if got := OrderBySubject(subject); !slices.Equal(got, []string{name}) {
+			t.Errorf("OrderBySubject(%q) = %v, want only %s", subject, got, name)
+		}
+	}
+}
+
+func BenchmarkOrderBySubject(b *testing.B) {
+	for _, subject := range []string{"Delivery Status Notification (Failure)", "Undeliverable: Original Subject", "Unrecognized"} {
+		b.Run(subject, func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() { OrderBySubject(subject) }
+		})
+	}
+}
+
+func TestOrderBySubjectIndependent(t *testing.T) {
+	for _, subject := range []string{"AWS Notification Message", "Auto-Reply: Away", "Unknown"} {
+		order := OrderBySubject(subject)
+		want := order[0]
+		order[0] = ""
+		if OrderBySubject(subject)[0] != want { t.Errorf("Shared result for %q", subject) }
+	}
+}

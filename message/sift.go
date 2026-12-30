@@ -68,7 +68,6 @@ func sift(bf *siba.BeforeFact, hook siba.CfParameter0) bool {
 	}
 
 	orders := lhost.OrderBySubject(bf.Headers["subject"][0])
-	called := make(map[string]bool, 40)
 	rising := &siba.RisingUnderway{}
 	module := ""
 
@@ -79,8 +78,7 @@ func sift(bf *siba.BeforeFact, hook siba.CfParameter0) bool {
 		// 4. rfc3834.Inqquire()
 		for _, r := range orders {
 			// 1. MTA Module candidates to be tried on first, and other lhost.InquireFor[*]
-			if called[r] == true || r == "ARF" || r == "RFC3834" { continue }
-			called[r] = true
+			if r == "ARF" || r == "RFC3834" { continue }
 			if rising = lhost.InquireFor[r](bf); rising != nil { module = r; break DECODER }
 		}
 		if rising = rfc3464.Inquire(bf); rising != nil { module = "RFC3464"; break DECODER }
