@@ -26,6 +26,8 @@ v5.?.?
     - #570 Check the position of angle brackets in `lhost/via-trendmicro.go`.
     - #575 Remove the 2nd index of the slice including the last SMTP command in `lhost/via-x3.go`.
   - #502 Change the argument of `moji.IsText()` to a string.
+  - #587 #237 Parse Exchange2003 bounce summaries that use tabs after `To:`,`Subject:`, and `Sent:`
+    fields. Thanks to @DBrotkatze
 
 v5.8.0
 ---------------------------------------------------------------------------------------------------
