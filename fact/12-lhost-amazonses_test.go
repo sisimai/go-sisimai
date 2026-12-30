@@ -8,6 +8,7 @@ package fact
 //   | |  __/\__ \ |_ / / | | | | | (_) \__ \ |_ / / ___ \| | | | | | (_| |/ / (_) | | | |___) | |___ ___) |
 //   |_|\___||___/\__/_/  |_|_| |_|\___/|___/\__/_/_/   \_\_| |_| |_|\__,_/___\___/|_| |_|____/|_____|____/ 
 import "testing"
+import "libsisimai.org/sisimai/v5/siba"
 
 func TestLhostAmazonSES(t *testing.T) {
 	publiclist := [][]IsExpected{
@@ -70,3 +71,38 @@ func TestLhostAmazonSES(t *testing.T) {
 	}; EngineTest(t, "AmazonSES", secretlist, false)
 }
 
+func TestAmazonSESAutoReply(t *testing.T) {
+	// SES does not include an SMTP status or a diagnostic for an auto-reply.
+	email := `From: no-reply@sns.amazonaws.com
+To: sender@example.com
+Subject: AWS Notification Message
+Date: Thu, 24 Dec 2026 01:30:40 +0000
+
+{
+  "notificationType": "Bounce",
+  "bounce": {
+    "feedbackId": "example",
+    "bounceType": "Transient",
+    "bounceSubType": "AutoReply",
+    "bouncedRecipients": [{"emailAddress": "ooto@simulator.amazonses.com"}],
+    "timestamp": "2026-12-24T01:30:40.000Z"
+  },
+  "mail": {
+    "source": "sender@example.com",
+    "destination": ["ooto@simulator.amazonses.com"]
+  }
+}
+`
+	args := &siba.DecodingArgs{Vacation: true}
+	facts, errs := Rise(&email, "", args)
+	if len(errs) != 0 || len(facts) != 1 { t.Fatalf("Expected one auto-reply, got %v, errors %v", facts, errs) }
+	got := facts[0]
+	if got.DecodedBy != "AmazonSES" || got.Reason != "vacation" || got.HardBounce || got.Recipient.Address != "ooto@simulator.amazonses.com" {
+		t.Errorf("Unexpected auto-reply: %+v", got)
+	}
+
+	args.Vacation = false
+	if facts, errs := Rise(&email, "", args); len(facts) != 0 || len(errs) != 0 {
+		t.Errorf("Expected auto-reply to be skipped, got %v, errors %v", facts, errs)
+	}
+}

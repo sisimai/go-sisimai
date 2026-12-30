@@ -48,6 +48,7 @@ func init() {
 			sespayload = strings.TrimRight(sespayload, `,"`)
 		}
 
+		sespayload = strings.TrimSpace(sespayload)
 		switch {
 			case strings.Contains(sespayload, "notificationType") == false: return nil
 			case strings.HasPrefix(sespayload, "{")               == false: return nil
@@ -213,13 +214,14 @@ func init() {
 		var jsonerrors = errors.New("invalid JSON format")
 		var jsonstring = []byte(sespayload)
 
-		for json.Valid(jsonstring) == true {
+		var envelope struct{ NotificationType string }
+		if json.Unmarshal(jsonstring, &envelope) == nil {
 			// The JSON string should contain one of the followings in "notificationType" field
 			// - "Bounce"
 			// - "Complaint"
 			// - "Delivery"
-			switch {
-			case strings.Contains(sespayload, `"notificationType":"Bounce"`):
+			switch envelope.NotificationType {
+			case "Bounce":
 				// {"notificationType":"Bounce","bounce":{"bounceType":"Permanent",...
 				var p ReturnedTo
 				jsonerrors = json.Unmarshal(jsonstring, &p); if jsonerrors != nil { break }
@@ -227,7 +229,7 @@ func init() {
 				mailinside = &p.Mail
 				whatnotify = "B"
 
-			case strings.Contains(sespayload, `"notificationType":"Complaint"`):
+			case "Complaint":
 				// {"notificationType":"Complaint","complaint":{"complainedRecipients":[{"e...
 				var p Complained
 				jsonerrors = json.Unmarshal(jsonstring, &p); if jsonerrors != nil { break }
@@ -235,7 +237,7 @@ func init() {
 				mailinside = &p.Mail
 				whatnotify = "C"
 
-			case strings.Contains(sespayload, `"notificationType":"Delivery"`):
+			case "Delivery":
 				// {"notificationType":"Delivery","mail":{"timestamp":...
 				var p Deliveries
 				jsonerrors = json.Unmarshal(jsonstring, &p); if jsonerrors != nil { break }
@@ -248,7 +250,6 @@ func init() {
 				// in the JSON string in the message body
 				jsonerrors = errors.New("there is no notificationType field or unknown type of notificationType field")
 			}
-			break
 		}
 		if whatnotify == "" {
 			// Failed to loadl/decode JSON
@@ -279,6 +280,11 @@ func init() {
 				feedbackid  = (*o).FeedbackID
 				recipients += 1
 
+				// Transient/AutoReply is a vacation notice, not a delivery failure.
+				if o.BounceType == "Transient" && o.BounceSubType == "AutoReply" {
+					v.Reason = eb.ReAWAY
+					continue
+				}
 				for f := range reasonpair {
 					// Try to find the bounce reason by "bounceSubType"
 					if reasonpair[f] == (*o).BounceSubType { v.Reason = f; break }

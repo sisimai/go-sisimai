@@ -8,6 +8,7 @@ package lhost
 //   | |  __/\__ \ |_ / / | | | | | (_) \__ \ |_ 
 //   |_|\___||___/\__/_/  |_|_| |_|\___/|___/\__|
 import "testing"
+import "libsisimai.org/sisimai/v5/eb"
 import "os"
 import "io"
 import "strings"
@@ -47,3 +48,25 @@ func TestInquire12(t *testing.T) {
 	t.Logf("The number of tests = %d", cx)
 }
 
+func TestAmazonSESAutoReplyRecipients(t *testing.T) {
+	const payload = `{"notificationType":"Bounce","bounce":{"bounceType":"Transient","bounceSubType":"AutoReply",
+"bouncedRecipients":[{"emailAddress":"one@example.org"},{"emailAddress":"two@example.org"}]}}`
+	for _, e := range []struct {
+		body string
+		away bool
+	}{
+		{payload, true},
+		{strings.Replace(payload, "Transient", "Permanent", 1), false},
+		{strings.Replace(payload, "AutoReply", "General", 1), false},
+	} {
+		bf := &siba.BeforeFact{
+			Headers: map[string][]string{"subject": {"AWS Notification Message"}},
+			Payload: e.body,
+		}
+		got := InquireFor["AmazonSES"](bf)
+		if got == nil || len(got.Digest) != 2 { t.Fatalf("Expected two recipients, got %+v", got) }
+		for _, d := range got.Digest {
+			if (d.Reason == eb.ReAWAY) != e.away { t.Errorf("Unexpected reason %q for %s", d.Reason, e.body) }
+		}
+	}
+}
