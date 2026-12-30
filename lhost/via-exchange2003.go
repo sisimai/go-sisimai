@@ -152,21 +152,23 @@ func init() {
 				//  Subject: ...
 				//  Sent:    Thu, 29 Apr 2010 18:14:35 +0000
 				//
+				// Exchange formats the bounce summary with spaces or tabs after each label
+				// (older IMC builds use tabs after To:/Subject:/Sent:).
 				switch {
-				case moji.HasPrefixAny(e, []string{"  To:  ", "      To: "}):
+				case strings.HasPrefix(strings.TrimLeft(e, " 	"), "To:") && connheader[0] == "":
 					//  To:      shironeko@example.jp
-					if connheader[0] == "" { connheader[0] = moji.Select(e + moji.RHS, " To:", "", 0) }
+					connheader[0] = strings.TrimSpace(strings.TrimPrefix(strings.TrimLeft(e, " 	"), "To:"))
 					connvalues++
 
-				case moji.HasPrefixAny(e, []string{"      Subject: ", "  Subject: "}):
+				case strings.HasPrefix(strings.TrimLeft(e, " 	"), "Subject:") && connheader[1] == "":
 					//  Subject: ...
-					if connheader[1] == "" { connheader[0] = moji.Select(e + moji.RHS, " Subject:", "", 0) }
+					connheader[1] = strings.TrimSpace(strings.TrimPrefix(strings.TrimLeft(e, " 	"), "Subject:"))
 					connvalues++
 
-				case moji.HasPrefixAny(e, []string{"  Sent: ", "      Sent: "}):
+				case strings.HasPrefix(strings.TrimLeft(e, " 	"), "Sent:") && connheader[2] == "":
 					//  Sent:    Thu, 29 Apr 2010 18:14:35 +0000
 					//  Sent:    4/29/99 9:19:59 AM
-					if connheader[2] == "" { connheader[0] = moji.Select(e + moji.RHS, " Sent:", "", 0) }
+					connheader[2] = strings.TrimSpace(strings.TrimPrefix(strings.TrimLeft(e, " 	"), "Sent:"))
 					connvalues++
 				}
 			}
@@ -204,8 +206,8 @@ func init() {
 			// When original message is not included in the bounce message
 			bu := strings.Builder{}; bu.Grow(128)
 			bu.WriteString("From: ");    bu.WriteString(connheader[0]); bu.WriteByte('\n')
-			bu.WriteString("Subject: "); bu.WriteString(connheader[2]); bu.WriteByte('\n')
-			bu.WriteString("Date: ");    bu.WriteString(connheader[1]); bu.WriteByte('\n')
+			bu.WriteString("Subject: "); bu.WriteString(connheader[1]); bu.WriteByte('\n')
+			bu.WriteString("Date: ");    bu.WriteString(connheader[2]); bu.WriteByte('\n')
 			emailparts[1] += bu.String()
 		}
 		return &siba.RisingUnderway{Digest: dscontents, RFC822: emailparts[1]}
