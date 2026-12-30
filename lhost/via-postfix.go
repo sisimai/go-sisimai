@@ -132,7 +132,7 @@ func init() {
 						}
 					case "code":
 						// Diagnostic-Code: SMTP; 550 5.1.1 <userunknown@example.jp>... User Unknown
-						v.Spec = o[1]; if strings.ToUpper(o[1]) == "X-POSTFIX" { v.Spec = "SMTP" }
+						v.Spec = o[1]; if o[1] == "X-POSTFIX" { v.Spec = "SMTP" }
 						v.Diagnosis = o[2]
 					default:
 						// Other DSN fields defined in RFC3464

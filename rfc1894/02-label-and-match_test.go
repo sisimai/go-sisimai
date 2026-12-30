@@ -112,3 +112,16 @@ func TestField(t *testing.T) {
 	t.Logf("The number of tests = %d", cx)
 }
 
+func TestDiagnosticFieldCase(t *testing.T) {
+	want := []string{"diagnostic-code", "X-POSTFIX", "Échec: User Unknown", "code", ""}
+	if got := Field("dIaGnOsTiC-CoDe: X-Postfix; Échec: User Unknown"); !slices.Equal(got, want) {
+		t.Errorf("Mixed-case diagnostic field = %q, want %q", got, want)
+	}
+}
+
+func BenchmarkFieldLabels(b *testing.B) {
+	b.ReportAllocs()
+	for b.Loop() {
+		for _, line := range FieldList { Field(line) }
+	}
+}

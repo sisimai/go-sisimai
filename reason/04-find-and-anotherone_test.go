@@ -112,3 +112,39 @@ func TestAnotherOne(t *testing.T) {
 	t.Logf("The number of tests = %d", cx)
 }
 
+func TestDiagnosticProbeConditions(t *testing.T) {
+	for _, e := range []struct {
+		probe, command, status, diagnostic string
+		want bool
+	}{
+		{eb.ReFILT, eb.CeRCPT, "5.1.1", "User Unknown", false},
+		{eb.ReFILT, eb.CeDATA, "5.1.1", "User Unknown", true},
+		{eb.ReFILT, eb.CeRCPT, "5.2.1", "User Unknown", true},
+		{eb.ReUSER, eb.CeDATA, "5.7.1", "User Unknown", false},
+		{eb.ReUSER, eb.CeRCPT, "5.7.1", "User Unknown", true},
+		{eb.ReUSER, eb.CeDATA, "5.1.1", "User Unknown", true},
+		{eb.ReFROM, eb.CeRCPT, "5.1.1", "Échec: Administrative Prohibition", false},
+		{eb.ReFROM, eb.CeMAIL, "5.1.1", "Échec: Administrative Prohibition", true},
+		{eb.ReFROM, eb.CeDATA, "5.2.2", "Échec: Administrative Prohibition", true},
+		{eb.ReFROM, eb.CeRCPT, "", "Échec: Administrative Prohibition", true},
+	} {
+		fo := &siba.Fact{Command: e.command, DeliveryStatus: e.status, DiagnosticCode: e.diagnostic}
+		if got := ProbesInto[e.probe](fo); got != e.want {
+			t.Errorf("%s(%s, %s, %q) = %v, want %v", e.probe, e.command, e.status, e.diagnostic, got, e.want)
+		}
+	}
+}
+
+func BenchmarkDiagnosticProbeSkip(b *testing.B) {
+	for _, e := range []struct{ probe, command, status string }{
+		{eb.ReFILT, eb.CeRCPT, "5.1.1"},
+		{eb.ReUSER, eb.CeDATA, "5.7.1"},
+		{eb.ReFROM, eb.CeRCPT, "5.1.1"},
+	} {
+		b.Run(e.probe, func(b *testing.B) {
+			fo := &siba.Fact{Command: e.command, DeliveryStatus: e.status, DiagnosticCode: "Recipient Address Rejected: User Unknown"}
+			b.ReportAllocs()
+			for b.Loop() { ProbesInto[e.probe](fo) }
+		})
+	}
+}

@@ -124,6 +124,7 @@ func init() {
 		if slices.Contains(command.BeforeRCPT, fo.Command) { return false }
 
 		tempreason := status.Name(fo.DeliveryStatus); if tempreason == eb.ReQUIT { return false }
+		if tempreason != eb.ReUSER && fo.Command != eb.CeRCPT { return false }
 		issuedcode := strings.ToLower(fo.DiagnosticCode)
 
 		if tempreason == eb.ReUSER {
@@ -136,13 +137,8 @@ func init() {
 				if IncludedIn[e](issuedcode) { return false }
 			}
 			return true
-
-		} else {
-			// The reason name found by fo.DeliveryStatus is not UserUnknown, or is empty
-			// When the SMTP command is not "RCPT", the session rejected by other reason, maybe.
-			if fo.Command == eb.CeRCPT && IncludedIn[eb.ReUSER](issuedcode) { return true }
 		}
-		return false
+		return IncludedIn[eb.ReUSER](issuedcode)
 	}
 }
 

@@ -260,7 +260,7 @@ func init() {
 							if strings.IndexByte(o[2], '@') > 0 { v.Spec = "SMTP" } else { v.Spec = "X-UNIX" }
 						case "code":
 							// Diagnostic-Code: SMTP; 550 5.1.1 <userunknown@example.jp>... User Unknown
-							v.Spec      = strings.ToUpper(o[1])
+							v.Spec      = o[1]
 							v.Diagnosis = o[2]
 						}
 					} else {

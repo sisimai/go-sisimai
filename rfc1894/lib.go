@@ -151,7 +151,7 @@ func Field(line string) []string {
 
 	match := false; for _, e := range captureson[group] {
 		// Try to match with each pattern of Per-Message field, Per-Recipient field
-		if label == strings.ToLower(e) { match = true; break }
+		if strings.EqualFold(label, e) { match = true; break }
 	}
 	if match == false { return []string{} }
 

@@ -51,6 +51,8 @@ func init() {
 		if fo.Reason == eb.ReFILT { return true  }
 
 		tempreason := status.Name(fo.DeliveryStatus); if tempreason == eb.ReQUIT { return false }
+		// Except for an explicit Filtered status, a pre-DATA rejection cannot be a content filter.
+		if tempreason != eb.ReFILT && slices.Contains(command.ExceptDATA, fo.Command) { return false }
 		issuedcode := strings.ToLower(fo.DiagnosticCode)
 
 		if tempreason == eb.ReFILT {
@@ -58,10 +60,6 @@ func init() {
 			if IncludedIn[eb.ReUSER](issuedcode) || IncludedIn[eb.ReFILT](issuedcode) { return true }
 
 		} else {
-			// The value of "Reason" is not Filtered when the value of "fo.Command" is an SMTP
-			// command to be sent before the SMTP DATA command because all the MTAs read the headers
-			// and the entire message body after the DATA command.
-			if slices.Contains(command.ExceptDATA, fo.Command) { return false }
 			if IncludedIn[eb.ReFILT](issuedcode) || IncludedIn[eb.ReUSER](issuedcode) { return true }
 		}
 		return false

@@ -96,19 +96,10 @@ func init() {
 		if tempreason == eb.ReFROM { return true } // Delivery status code points Rejected.
 		if tempreason == ""        { tempreason = eb.Re___0 }
 
-		// Check the value of Diagnosic-Code: field with patterns
-		if issuedcode := strings.ToLower(fo.DiagnosticCode); fo.Command == eb.CeMAIL {
-			// The session was Rejected at "MAIL FROM" command
-			if IncludedIn[eb.ReFROM](issuedcode) == true { return true }
-
-		} else if fo.Command == eb.CeDATA && tempreason != eb.ReUSER {
-			// The session was rejected at "DATA" command except UserUnknown.
-			if IncludedIn[eb.ReFROM](issuedcode) == true { return true }
-
-		} else if IsExplicit(tempreason) == false || slices.Contains([]string{eb.ReSAFE, eb.RePROC}, tempreason) {
-			// Try to match with message patterns when the temporary reason is OnHold, Undefined,
-			// SecurityError, or SystemError.
-			if IncludedIn[eb.ReFROM](issuedcode) == true { return true }
+		// Only fold Diagnostic-Code if the command or status allows a sender rejection.
+		if fo.Command == eb.CeMAIL || (fo.Command == eb.CeDATA && tempreason != eb.ReUSER) ||
+			IsExplicit(tempreason) == false || slices.Contains([]string{eb.ReSAFE, eb.RePROC}, tempreason) {
+			return IncludedIn[eb.ReFROM](strings.ToLower(fo.DiagnosticCode))
 		}
 		return false
 	}
