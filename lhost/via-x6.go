@@ -1,4 +1,4 @@
-// Copyright (C) 2024-2026 azumakuniyuki and sisimai development team, All rights reserved.
+// Copyright (C) 2024-2027 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
 //  _ _               _      ____  ____   
 // | | |__   ___  ___| |_   / /\ \/ / /_  
@@ -51,18 +51,18 @@ func init() {
 			//
 			// SMTP Server <mta2.example.jp> rejected recipient <kijitora@example.jp> 
 			//   (Error following RCPT command). It responded as follows: [550 5.1.1 User unknown]
-			p1 := strings.Index(e, "The following recipients returned permanent errors: ")
-			p2 := strings.Index(e, "SMTP Server <")
-			p3 := 0
-			if p1 == 0 || p2 == 0 {
+			p0 := 0
+			b1 := strings.HasPrefix(e, "The following recipients returned permanent errors: ")
+			b2 := strings.HasPrefix(e, "SMTP Server <")
+			if b1 == true || b2 == true {
 				// SMTP Server <mta2.example.jp> rejected recipient <kijitora@example.jp>
 				// The following recipients returned permanent errors: neko@example.jp.
-				switch p1 {
-					case 0:  p3 = strings.Index(e, ": ")
-					default: p3 = strings.LastIndex(e, " <")
+				switch b1 {
+					case true: p0 = strings.Index(e, ": ")
+					default:   p0 = strings.LastIndex(e, " <")
 				}
-				if p3 < 0 { continue }
-				cv := address.S3S4(e[p3:]); if rfc5322.IsEmailAddress(cv) == false { continue }
+				if p0 < 0 { continue }
+				cv := address.S3S4(e[p0:]); if rfc5322.IsEmailAddress(cv) == false { continue }
 
 				if len(v.Recipient) > 0 { v = siba.NextDeliveryMatter(&dscontents) }
 				v.Recipient  = cv
