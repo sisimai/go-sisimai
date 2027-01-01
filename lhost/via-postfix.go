@@ -1,4 +1,4 @@
-// Copyright (C) 2020-2022,2024-2026 azumakuniyuki and sisimai development team, All rights reserved.
+// Copyright (C) 2020-2022,2024-2027 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
 //  _ _               _      ______           _    __ _      
 // | | |__   ___  ___| |_   / /  _ \ ___  ___| |_ / _(_)_  __
@@ -265,7 +265,7 @@ func init() {
 						// the following conditions have not matched.
 						case as == "" && ar == "":
 						case len(anotherset["diagnosis"]) < len(e.Diagnosis):
-						case strings.Index(anotherset["diagnosis"], e.Diagnosis) < 0:
+						case strings.Contains(anotherset["diagnosis"], e.Diagnosis) == false:
 						default: e.Diagnosis = anotherset["diagnosis"]
 					}
 				}
