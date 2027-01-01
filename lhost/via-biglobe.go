@@ -1,4 +1,4 @@
-// Copyright (C) 2024-2026 azumakuniyuki and sisimai development team, All rights reserved.
+// Copyright (C) 2024-2027 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
 //  _ _               _      ______  _       _       _          
 // | | |__   ___  ___| |_   / / __ )(_) __ _| | ___ | |__   ___ 
@@ -65,7 +65,7 @@ func init() {
 			// ----_Biglobe000000/00000.biglobe.ne.jp
 			// Content-Type: message/rfc822
 			//
-			if strings.IndexByte(e, '@') > 1 && strings.IndexByte(e, ' ') < 0 {
+			if strings.IndexByte(e, '@') > 1 && strings.Contains(e, " ") == false {
 				//    ----- The following addresses had delivery problems -----
 				// ********@***.biglobe.ne.jp
 				if rfc5322.IsEmailAddress(e) == false { continue }
