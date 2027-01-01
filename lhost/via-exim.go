@@ -1,4 +1,4 @@
-// Copyright (C) 2024-2026 azumakuniyuki and sisimai development team, All rights reserved.
+// Copyright (C) 2024-2027 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
 //  _ _               _      _______      _           
 // | | |__   ___  ___| |_   / / ____|_  _(_)_ __ ___  
@@ -295,7 +295,7 @@ func init() {
 				// Replace the recipient address with the value of "alias"
 				e := &dscontents[j]
 				if e.Alias == "" { continue }
-				if strings.IndexByte(e.Recipient, '@') < 0 { e.Recipient = e.Alias }
+				if strings.Contains(e.Recipient, "@") == false { e.Recipient = e.Alias }
 			}
 		} else if len(bf.Headers["x-failed-recipients"]) > 0 {
 			// Fallback for getting recipient addresses
