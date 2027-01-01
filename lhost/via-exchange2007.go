@@ -1,4 +1,4 @@
-// Copyright (C) 2024-2026 azumakuniyuki and sisimai development team, All rights reserved.
+// Copyright (C) 2024-2027 azumakuniyuki and sisimai development team, All rights reserved.
 // This software is distributed under The BSD 2-Clause License.
 //  _ _               _      _______          _                            ____   ___   ___ _____ 
 // | | |__   ___  ___| |_   / / ____|_  _____| |__   __ _ _ __   __ _  ___|___ \ / _ \ / _ \___  |
@@ -107,7 +107,7 @@ func init() {
 			// //550 5.1.1 RESOLVER.ADR.RecipNotFound; not found ////
 			//
 			// Original message headers:
-			if strings.IndexByte(e, ' ') < 0 && strings.IndexByte(e, '@') > 1 {
+			if strings.Contains(e, " ") == false && strings.IndexByte(e, '@') > 1 {
 				// This line includes an email address only
 				if len(v.Recipient) > 0 { v = siba.NextDeliveryMatter(&dscontents) }
 				v.Recipient = address.S3S4(e)
@@ -139,7 +139,7 @@ func init() {
 			//   Sender Address: neko@example.com
 			//   Recipient Address:      kijitora@neko.kyoto.example.jp
 			//   Subject:        Nyaan?
-			if strings.Index(emailparts[0], "Original Message Details") < 0 { break }
+			if strings.Contains(emailparts[0], "Original Message Details") == false { break }
 
 			cv := address.S3S4(moji.Select(emailparts[0], "\nRecipient Address: ", "\n", 0))
 			if cv == "" || rfc5322.IsEmailAddress(cv) == false { break }
