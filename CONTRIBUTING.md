@@ -100,6 +100,10 @@ variable names and comments) to match the surrounding codebase after merging.
 Submitting tests with a PR is not mandatory. Note that if a PR causes failures in private maintainer-only
 test suites, it may not be merged.
 
+### Licence Terms
+By submitting a Pull Request, you agree that your contributions will be licensed under the same licence
+that covers the Sisimai project.
+
 
 
 CONTRIBUTING TO SISIMAI(日本語)
@@ -190,4 +194,7 @@ SisimaiはGoとPerlとRubyの三言語でそれぞれ同じ結果を出力する
 Pull Requestにテストの実装は必須ではありません。また公開リポジトリには存在しない開発者のみが実行する
 テストで致命的な失敗が発生した場合、当該コードはマージされない可能性があります。
 
+### ライセンスについて
+提出されたPull Requestのコードは、本プロジェクトのライセンス(二条項BSDライセンス)に基づいて
+提供されたものとみなされます。
 
